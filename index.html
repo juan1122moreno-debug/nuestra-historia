@@ -1,1335 +1,891 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Juan & Kelly • Dos Almas, Un Mismo Hogar</title>
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Playfair Display, Cormorant Garamond & Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            midnight: '#090b16',
-            twilight: '#111528',
-            starlight: '#19203c',
-            champagne: '#e6c78c',
-            rosepetal: '#e899a8',
-            ivory: '#f8f5f0',
-          },
-          fontFamily: {
-            display: ['"Playfair Display"', 'serif'],
-            serif: ['"Cormorant Garamond"', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
-
+  <title>Para Kelly | Desde el 03 · 08 · 2024</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-deep: #090b16;
-      --bg-card: #111528;
-      --gold: #e6c78c;
-      --rose: #e899a8;
-      --ivory: #f8f5f0;
+      --bg-deep: #070913;
+      --bg-night: #0d1224;
+      --card-bg: rgba(18, 24, 46, 0.72);
+      --card-border: rgba(232, 197, 142, 0.22);
+      --gold: #e8c58e;
+      --gold-soft: #f5dfb8;
+      --rose: #e5989b;
+      --text-main: #f4f1ea;
+      --text-muted: #b8bfd6;
+      --shadow-glow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      background-color: var(--bg-deep);
-      color: var(--ivory);
       font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 80% 10%, #1a2347 0%, var(--bg-night) 42%, var(--bg-deep) 100%);
+      color: var(--text-main);
+      line-height: 1.75;
       overflow-x: hidden;
+      min-height: 100vh;
     }
 
-    /* Fondo celestial con nebulosas sutiles */
-    .celestial-bg {
-      background:
-        radial-gradient(circle at 18% 15%, rgba(230, 199, 140, 0.10) 0%, transparent 42%),
-        radial-gradient(circle at 82% 28%, rgba(232, 153, 168, 0.10) 0%, transparent 45%),
-        radial-gradient(circle at 50% 80%, rgba(25, 32, 60, 0.65) 0%, transparent 60%),
-        linear-gradient(180deg, #090b16 0%, #0d1021 48%, #090b16 100%);
+    /* Fondo de estrellas */
+    #starfield {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
     }
 
-    /* Modo Noche de Luna Intensificado */
-    body.moonlight-active .celestial-bg {
-      background:
-        radial-gradient(circle at 50% 12%, rgba(230, 199, 140, 0.24) 0%, transparent 52%),
-        radial-gradient(circle at 20% 45%, rgba(232, 153, 168, 0.16) 0%, transparent 50%),
-        radial-gradient(circle at 80% 70%, rgba(230, 199, 140, 0.14) 0%, transparent 55%),
-        linear-gradient(180deg, #070913 0%, #121731 50%, #080a15 100%);
-    }
-
-    /* Luna luminosa animada */
-    .luminous-moon {
-      background: radial-gradient(circle at 32% 30%, #fffdf8 0%, #f6e7c6 45%, #d9b46f 85%, #b68f49 100%);
-      box-shadow:
-        0 0 35px rgba(230, 199, 140, 0.45),
-        0 0 80px rgba(230, 199, 140, 0.22),
-        inset -10px -10px 22px rgba(120, 88, 35, 0.35);
-      animation: moonFloat 7s ease-in-out infinite;
-    }
-
-    body.moonlight-active .luminous-moon {
-      box-shadow:
-        0 0 55px rgba(230, 199, 140, 0.8),
-        0 0 130px rgba(230, 199, 140, 0.45),
-        0 0 200px rgba(232, 153, 168, 0.25),
-        inset -10px -10px 22px rgba(120, 88, 35, 0.35);
-    }
-
-    @keyframes moonFloat {
-      0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-8px) scale(1.02); }
-    }
-
-    /* Estrellas titilando */
     .star {
       position: absolute;
-      border-radius: 9999px;
-      background-color: #f8f5f0;
-      animation: twinkle var(--duration, 4s) ease-in-out infinite;
-      animation-delay: var(--delay, 0s);
-      pointer-events: none;
+      background: #ffffff;
+      border-radius: 50%;
+      opacity: 0.4;
+      animation: twinkle var(--dur, 4s) infinite ease-in-out;
     }
 
     @keyframes twinkle {
-      0%, 100% { opacity: 0.18; transform: scale(0.85); }
+      0%, 100% { opacity: 0.2; transform: scale(0.9); }
       50% { opacity: 0.95; transform: scale(1.25); }
     }
 
-    /* Tarjetas con vidrio oscuro elegante */
-    .glass-card {
-      background: rgba(17, 21, 40, 0.72);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(230, 199, 140, 0.18);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-
-    .glass-card:hover {
-      border-color: rgba(230, 199, 140, 0.38);
-    }
-
-    /* Papel de carta nocturno de lujo */
-    .letter-paper {
-      background:
-        radial-gradient(circle at top right, rgba(230, 199, 140, 0.08), transparent 45%),
-        radial-gradient(circle at bottom left, rgba(232, 153, 168, 0.07), transparent 45%),
-        linear-gradient(145deg, rgba(22, 27, 51, 0.92), rgba(13, 16, 33, 0.96));
-      border: 1px solid rgba(230, 199, 140, 0.25);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
-    }
-
-    /* Estilo Polaroid Editorial Oscuro */
-    .polaroid-card {
-      background: linear-gradient(180deg, #161b34 0%, #101426 100%);
-      border: 1px solid rgba(230, 199, 140, 0.22);
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.35s ease;
-    }
-
-    .polaroid-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(230, 199, 140, 0.52);
-      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.6), 0 0 25px rgba(230, 199, 140, 0.12);
-    }
-
-    /* Animaciones suaves al hacer scroll */
-    .reveal {
-      opacity: 0;
-      transform: translateY(26px);
-      transition: opacity 0.85s ease-out, transform 0.85s ease-out;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Partículas flotantes de mariposas y corazones */
+    /* Partículas flotantes (mariposas y corazones) */
     .floating-particle {
       position: fixed;
+      bottom: -40px;
+      font-size: 1.35rem;
       pointer-events: none;
-      z-index: 60;
-      user-select: none;
-      animation: floatUpParticle var(--p-dur, 4.5s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      z-index: 50;
+      animation: floatUp 5.5s ease-out forwards;
     }
 
-    @keyframes floatUpParticle {
-      0% {
-        opacity: 0;
-        transform: translate(0, 0) scale(0.6) rotate(0deg);
-      }
-      15% {
-        opacity: 1;
-      }
-      85% {
-        opacity: 0.9;
-      }
-      100% {
-        opacity: 0;
-        transform: translate(var(--dx, 30px), -340px) scale(1.2) rotate(var(--rot, 25deg));
-      }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+      15% { opacity: 1; }
+      100% { transform: translateY(-108vh) rotate(24deg) scale(1.2); opacity: 0; }
     }
 
-    /* Scrollbar refinado */
-    ::-webkit-scrollbar {
-      width: 8px;
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 22px;
     }
-    ::-webkit-scrollbar-track {
-      background: #090b16;
+
+    /* Hero / Portada */
+    header.hero {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 76px 22px 54px;
     }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(230, 199, 140, 0.3);
-      border-radius: 9999px;
+
+    .moon-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 26px;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(230, 199, 140, 0.55);
+
+    .moon {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #fffdf7 0%, #f5dfb8 45%, #d4a663 100%);
+      box-shadow: 0 0 45px rgba(232, 197, 142, 0.55), 0 0 95px rgba(232, 197, 142, 0.22);
+      position: relative;
+      transition: transform 0.6s ease, box-shadow 0.6s ease;
+    }
+
+    body.moon-boost .moon {
+      transform: scale(1.12);
+      box-shadow: 0 0 70px rgba(245, 223, 184, 0.9), 0 0 140px rgba(232, 197, 142, 0.45);
+    }
+
+    .badge-date {
+      display: inline-block;
+      padding: 7px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: rgba(232, 197, 142, 0.08);
+      color: var(--gold-soft);
+      font-size: 0.84rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4.3rem);
+      line-height: 1.1;
+      color: #fffaf0;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero p.subtitle {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 42px;
+    }
+
+    .btn {
+      cursor: pointer;
+      border: 1px solid var(--card-border);
+      background: rgba(232, 197, 142, 0.12);
+      color: var(--gold-soft);
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.25s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: var(--gold);
+      color: #0b0e1c;
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #e8c58e, #d6a360);
+      color: #0b0e1c;
+      border: none;
+      font-weight: 600;
+    }
+
+    /* Contador en vivo */
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(72px, 130px));
+      gap: 14px;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    .counter-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 16px 10px;
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .counter-num {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .counter-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    .anniversary-note {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: var(--rose);
+    }
+
+    /* Secciones */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-kicker {
+      color: var(--gold);
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      color: #fffaf0;
+    }
+
+    /* Galería de fotos */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .photo-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-glow);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+    }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #12172e;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .photo-card:hover .photo-frame img {
+      transform: scale(1.04);
+    }
+
+    .photo-caption {
+      padding: 18px 20px 20px;
+    }
+
+    .photo-caption h3 {
+      font-size: 1.45rem;
+      color: var(--gold-soft);
+      margin-bottom: 6px;
+    }
+
+    .photo-caption p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Cartas */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      cursor: pointer;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.92rem;
+      transition: all 0.25s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: #0b0e1c;
+      font-weight: 600;
+      border-color: var(--gold);
+    }
+
+    .letter-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: clamp(26px, 5vw, 48px);
+      box-shadow: var(--shadow-glow);
+      backdrop-filter: blur(12px);
+    }
+
+    .letter-panel {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .letter-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .letter-panel h3 {
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .letter-panel p {
+      margin-bottom: 16px;
+      font-size: 1.03rem;
+      color: #eee9de;
+    }
+
+    .letter-sign {
+      margin-top: 24px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-style: italic;
+      color: var(--gold-soft);
+    }
+
+    /* Fragmentos del chat */
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .quote-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 22px;
+      position: relative;
+    }
+
+    .quote-date {
+      font-size: 0.78rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .quote-card blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.32rem;
+      font-style: italic;
+      color: #fffaf0;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .quote-author {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Buzón / Promesa final */
+    .promise-box {
+      background: linear-gradient(145deg, rgba(24, 32, 62, 0.85), rgba(13, 17, 34, 0.92));
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: clamp(26px, 5vw, 44px);
+      text-align: center;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .promise-box h3 {
+      font-size: 2.1rem;
+      color: var(--gold-soft);
+      margin-bottom: 12px;
+    }
+
+    .promise-box p {
+      max-width: 620px;
+      margin: 0 auto 22px;
+      color: var(--text-muted);
+    }
+
+    .reply-area {
+      width: 100%;
+      max-width: 580px;
+      min-height: 110px;
+      margin: 0 auto 16px;
+      display: block;
+      background: rgba(7, 9, 19, 0.65);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.96rem;
+      resize: vertical;
+    }
+
+    .reply-area:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--gold-soft);
+      min-height: 22px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 15, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 540px;
+      width: 100%;
+      background: #10152b;
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      background: #070913;
+    }
+
+    .lightbox-text {
+      padding: 18px 22px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px 60px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 540px) {
+      .counter-grid {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 300px;
+      }
     }
   </style>
 </head>
-<body class="celestial-bg antialiased selection:bg-champagne/30 selection:text-ivory">
+<body>
+  <div id="starfield"></div>
 
-  <!-- Capa fija de estrellas titilantes -->
-  <div id="starfield" class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true"></div>
-
-  <!-- Navegación superior minimalista -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-midnight/75 border-b border-champagne/15">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
-      <a href="#inicio" class="flex items-center gap-2.5 group">
-        <span class="w-8 h-8 rounded-full bg-champagne/15 border border-champagne/40 flex items-center justify-center text-champagne text-sm font-display">
-          02
-        </span>
-        <span class="font-display text-base sm:text-lg tracking-wide text-ivory group-hover:text-champagne transition-colors">
-          Juan <span class="text-rosepetal">&amp;</span> Kelly
-        </span>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-6 text-sm text-ivory/80">
-        <a href="#momentos" class="hover:text-champagne transition-colors">Nuestros Momentos</a>
-        <a href="#cartas" class="hover:text-champagne transition-colors">Mis Cartas</a>
-        <a href="#historia" class="hover:text-champagne transition-colors">Nuestro Inicio</a>
-        <a href="#promesa" class="hover:text-champagne transition-colors">Nuestro Hogar</a>
-      </nav>
-
-      <button
-        id="navMoonToggle"
-        type="button"
-        class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium bg-twilight/90 border border-champagne/35 text-champagne hover:bg-champagne/15 transition-all flex items-center gap-1.5 shadow-sm"
-        title="Activar o intensificar Noche de Luna"
-      >
-        <span id="moonBtnIcon">🌕</span>
-        <span id="moonBtnLabel">Noche de Luna</span>
-      </button>
+  <header class="hero">
+    <div class="moon-wrap">
+      <div class="moon" title="Bajo nuestra luna"></div>
     </div>
+    <span class="badge-date">Desde el 03 · 08 · 2024 &bull; Cada día 3</span>
+    <h1>Para <span>Kelly Bermúdez</span></h1>
+    <p class="subtitle">
+      Un rincón guardado bajo la luna para nuestra historia: tus ojos, tu alma, nuestra calma y todo lo que hemos construido desde el 3 de agosto de 2024.
+    </p>
+    <div class="hero-actions">
+      <a href="#cartas" class="btn btn-primary">Leer mis cartas</a>
+      <a href="#galeria" class="btn">Nuestras fotos</a>
+      <button class="btn" id="moonToggle">Noche de Luna</button>
+    </div>
+
+    <div class="counter-grid" aria-label="Tiempo juntos desde el 03 de agosto de 2024">
+      <div class="counter-box">
+        <span class="counter-num" id="monthsCount">28</span>
+        <span class="counter-label">Meses</span>
+      </div>
+      <div class="counter-box">
+        <span class="counter-num" id="daysCount">0</span>
+        <span class="counter-label">Días</span>
+      </div>
+      <div class="counter-box">
+        <span class="counter-num" id="hoursCount">0</span>
+        <span class="counter-label">Horas</span>
+      </div>
+      <div class="counter-box">
+        <span class="counter-num" id="minutesCount">0</span>
+        <span class="counter-label">Minutos</span>
+      </div>
+    </div>
+    <p class="anniversary-note" id="anniversaryBanner">Cada día 3 celebramos nuestra unión 🦋❤️</p>
   </header>
 
-  <main class="relative z-10">
+  <main class="container">
+    <!-- Galería de Fotos -->
+    <section id="galeria">
+      <div class="section-header">
+        <span class="section-kicker">Nuestros Recuerdos</span>
+        <h2>Momentos Que Guardan Nuestra Esencia</h2>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
 
-    <!-- 1. PORTADA (HERO SECTION) -->
-    <section id="inicio" class="relative pt-12 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6 overflow-hidden">
-      <div class="max-w-5xl mx-auto text-center">
+    <!-- Cartas -->
+    <section id="cartas">
+      <div class="section-header">
+        <span class="section-kicker">Con el Alma Expuesta</span>
+        <h2>Mis Cartas Para Ti</h2>
+      </div>
 
-        <!-- Luna luminosa animada -->
-        <div class="flex justify-center mb-7">
-          <div class="relative">
-            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full luminous-moon relative overflow-hidden">
-              <!-- Cráteres sutiles -->
-              <span class="absolute top-5 left-6 w-4 h-4 rounded-full bg-amber-900/10"></span>
-              <span class="absolute bottom-6 right-6 w-6 h-6 rounded-full bg-amber-900/10"></span>
-              <span class="absolute top-12 right-5 w-3 h-3 rounded-full bg-amber-900/10"></span>
-            </div>
-            <span class="absolute -top-2 -right-3 text-lg animate-pulse">🦋</span>
-            <span class="absolute -bottom-1 -left-3 text-base animate-bounce">❤️</span>
-          </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="carta1">I. Bajo la Luna y Nuestro Hogar</button>
+        <button class="tab-btn" data-tab="carta2">II. La Kelly de Verdad</button>
+      </div>
+
+      <div class="letter-card">
+        <article class="letter-panel active" id="carta1">
+          <h3>Nuestro día 3, la luna y el hogar que te quiero dar</h3>
+          <p>
+            Nosotros cumplimos meses cada <strong>03</strong>, porque nos hicimos novios el <strong>03/08/2024</strong>. Yo sé que casi nunca te admito cosas o sentimientos porque, amor, con las mujeres toca de a poquito para que no se aburran —no digo que sea tu caso, pero lo he vivido—.
+          </p>
+          <p>
+            Hoy te digo estas cosas por la luna que hubo ayer y hoy. Yo soy muy espiritual y la luna saca muchas cosas de la mente; por eso tú ves que siempre que te digo algo hay luna media o luna llena, porque quedo expuesto y sentimental. De pronto no lo notas porque tú casi no meditas y no has visto lo que yo veo.
+          </p>
+          <p>
+            Cada vez que estamos juntos me fusiono con todo tu ser. Por eso valoro tanto la exclusividad que tenemos ahora: en mis 25 años de vida nunca me había fusionado así con alguien, solo con mi propia alma. Ese es el secreto de por qué soy tan fuerte, por qué he podido superar muchas dificultades y mantengo la calma ante todo. Ese sentimiento tú me lo has dado porque te permitiste estar sola conmigo.
+          </p>
+          <p>
+            Por eso me gustaría regalarte un hogar, que es lo más puro y más honesto que te puedo dar, y que algún día puedas meditar y experimentar lo que yo experimento. Yo sé que es difícil de creer, pero nunca te he mentido: me fascina todo de ti, me gusta tu personalidad y me encantan tus ojos —eso lo adoro—, pero me quedo con tu alma. Tú aún no la has visto como yo sí la he visto, y eso es lo que me tiene aquí, mucho más allá de lo físico.
+          </p>
+          <div class="letter-sign">Con toda mi verdad, Juan Antonio 🦋❤️</div>
+        </article>
+
+        <article class="letter-panel" id="carta2">
+          <h3>Buenos días, hermosa: mi compañera de vida</h3>
+          <p>
+            Buenos días, hermosa. ¿Cómo estás? Espero que bien y que te vaya muy bien, amor. Quería agradecerte por dos cosas: la primera, por permitirte ser tú conmigo —y sabes que yo siempre voy a querer a la Kelly de verdad; conmigo no tienes que fingir—; y la segunda, por todo el interés que pones en nosotros.
+          </p>
+          <p>
+            Yo quizás no sea como los otros que todo el tiempo te daban mensajes lindos o palabras vacías, pero mi manera de demostrarte amor es con mis acciones, enseñándote algo que te sirva para tu vida diaria, cuidándote y haciéndote saber que me siento muy orgulloso de ti.
+          </p>
+          <p>
+            Estoy orgulloso de todo lo que has logrado y soportado, porque he visto en tus ojos tus luchas internas y también lo que no hablas conmigo ni con nadie, y está bien eso. Pero recuerda que yo jamás te pediría que hagas algo que yo tampoco soy capaz de hacer, ni te pediría que des algo que yo tampoco estoy dando 🦋❤️.
+          </p>
+          <p>
+            Sabes que eres mi compañera de vida y te estimo mucho. No te sientas obligada a responder; solo lee lo que siento y respóndeme cuando te nazca o cuando quieras decirme algo lindo.
+          </p>
+          <div class="letter-sign">Siempre firme contigo, Juan Antonio</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Fragmentos de nuestro inicio -->
+    <section id="inicio">
+      <div class="section-header">
+        <span class="section-kicker">Donde Todo Comenzó</span>
+        <h2>Palabras Que Nos Trajeron Hasta Aquí</h2>
+      </div>
+      <div class="quotes-grid">
+        <div class="quote-card">
+          <span class="quote-date">27 de enero de 2024</span>
+          <blockquote>«En mi vida había conectado con alguien como me pasa contigo y menos en tan poco tiempo.»</blockquote>
+          <span class="quote-author">— Kelly</span>
         </div>
-
-        <!-- Etiqueta superior -->
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-twilight/90 border border-champagne/30 text-champagne text-xs sm:text-sm tracking-wider uppercase mb-6">
-          <span>02 de Agosto de 2024</span>
-          <span class="text-rosepetal">•</span>
-          <span>Cada día 02 es nuestro</span>
+        <div class="quote-card">
+          <span class="quote-date">30 de enero de 2024</span>
+          <blockquote>«Tú también me das felicidad, calma y paz; con solo mirarme y abrazarme siento paz.»</blockquote>
+          <span class="quote-author">— Kelly</span>
         </div>
+        <div class="quote-card">
+          <span class="quote-date">01 de febrero de 2024</span>
+          <blockquote>«¿Sabes realmente qué es lo que más me ha impactado de ti? Tu alma.»</blockquote>
+          <span class="quote-author">— Juan Antonio</span>
+        </div>
+        <div class="quote-card">
+          <span class="quote-date">04 de febrero de 2024</span>
+          <blockquote>«Llegaste a darle paz y locura a mi vida y eso te lo agradezco; espero llegar a cosas grandes junto a ti.»</blockquote>
+          <span class="quote-author">— Kelly</span>
+        </div>
+        <div class="quote-card">
+          <span class="quote-date">18 de febrero de 2024</span>
+          <blockquote>«Solo sepa que yo a ti te elegí... siempre cuídate porque eres muy importante para mí.»</blockquote>
+          <span class="quote-author">— Juan Antonio</span>
+        </div>
+        <div class="quote-card">
+          <span class="quote-date">23 de febrero de 2024</span>
+          <blockquote>«Puedo decir que ha sido lo mejor conocerte; me das tanta paz y felicidad.»</blockquote>
+          <span class="quote-author">— Kelly</span>
+        </div>
+      </div>
+    </section>
 
-        <!-- Título principal -->
-        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-semibold text-ivory leading-tight tracking-tight mb-6">
-          Juan &amp; Kelly: <br class="sm:hidden" />
-          <span class="text-transparent bg-clip-text bg-gradient-to-r from-champagne via-ivory to-rosepetal">
-            Dos Almas, Un Mismo Hogar
-          </span>
-        </h1>
-
-        <!-- Subtítulo emotivo -->
-        <p class="font-serif italic text-xl sm:text-2xl md:text-[26px] text-ivory/90 max-w-3xl mx-auto leading-relaxed mb-10">
-          «Ayer 02 celebramos 28 meses —2 años y 4 meses— desde que nuestros caminos se volvieron uno solo. Bajo la energía de la luna, donde mi alma se queda sin filtros, este espacio guarda lo que siento por la Kelly de verdad.»
+    <!-- Espacio interactivo final -->
+    <section id="respuesta">
+      <div class="promise-box">
+        <h3>Cuando Te Nazca del Corazón 🦋❤️</h3>
+        <p>
+          No tienes que responder por obligación. Si hoy quieres enviarme un abrazo virtual o dejarme unas palabras para nuestro día 3, escríbelas aquí.
         </p>
-
-        <!-- Contador en tiempo real desde 02/08/2024 -->
-        <div class="glass-card rounded-3xl p-5 sm:p-8 max-w-4xl mx-auto mb-10">
-          <div class="flex flex-col sm:flex-row items-center justify-between gap-2 pb-4 mb-5 border-b border-champagne/15">
-            <span class="text-xs uppercase tracking-widest text-champagne font-semibold">
-              Tiempo exacto caminando juntos
-            </span>
-            <span class="text-xs text-rosepetal font-medium">
-              Desde el 02/08/2024 • Hoy celebrando nuestros 28 meses
-            </span>
-          </div>
-
-          <div class="grid grid-cols-3 sm:grid-cols-6 gap-3 sm:gap-4" id="loveCounter">
-            <div class="rounded-2xl bg-midnight/75 border border-champagne/20 p-3 sm:p-4">
-              <div id="cntYears" class="font-display text-2xl sm:text-3xl font-bold text-champagne">2</div>
-              <div class="text-[11px] sm:text-xs uppercase tracking-wider text-ivory/70 mt-1">Años</div>
-            </div>
-            <div class="rounded-2xl bg-midnight/75 border border-champagne/20 p-3 sm:p-4">
-              <div id="cntMonths" class="font-display text-2xl sm:text-3xl font-bold text-champagne">4</div>
-              <div class="text-[11px] sm:text-xs uppercase tracking-wider text-ivory/70 mt-1">Meses</div>
-            </div>
-            <div class="rounded-2xl bg-midnight/75 border border-champagne/20 p-3 sm:p-4">
-              <div id="cntDays" class="font-display text-2xl sm:text-3xl font-bold text-ivory">1</div>
-              <div class="text-[11px] sm:text-xs uppercase tracking-wider text-ivory/70 mt-1">Días</div>
-            </div>
-            <div class="rounded-2xl bg-midnight/75 border border-rosepetal/25 p-3 sm:p-4">
-              <div id="cntHours" class="font-display text-2xl sm:text-3xl font-bold text-rosepetal">00</div>
-              <div class="text-[11px] sm:text-xs uppercase tracking-wider text-ivory/70 mt-1">Horas</div>
-            </div>
-            <div class="rounded-2xl bg-midnight/75 border border-rosepetal/25 p-3 sm:p-4">
-              <div id="cntMinutes" class="font-display text-2xl sm:text-3xl font-bold text-rosepetal">00</div>
-              <div class="text-[11px] sm:text-xs uppercase tracking-wider text-ivory/70 mt-1">Minutos</div>
-            </div>
-            <div class="rounded-2xl bg-midnight/75 border border-rosepetal/25 p-3 sm:p-4">
-              <div id="cntSeconds" class="font-display text-2xl sm:text-3xl font-bold text-champagne">00</div>
-              <div class="text-[11px] sm:text-xs uppercase tracking-wider text-ivory/70 mt-1">Segundos</div>
-            </div>
-          </div>
-
-          <p id="totalMonthsNote" class="text-xs sm:text-sm text-ivory/75 mt-4">
-            Equivalente a <strong class="text-champagne">28 meses</strong> de exclusividad, calma y conexión real.
-          </p>
+        <textarea class="reply-area" id="kellyMessage" placeholder="Escribe aquí lo que te nazca decirme..."></textarea>
+        <div class="hero-actions" style="margin-bottom: 8px;">
+          <button class="btn btn-primary" id="sendHugBtn">Enviar Mariposas y Abrazos 🦋❤️</button>
+          <button class="btn" id="copyReplyBtn">Copiar mi mensaje para WhatsApp</button>
         </div>
-
-        <!-- Botones principales de acción -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <button
-            id="heroMoonBtn"
-            type="button"
-            class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-champagne to-[#d6b06b] text-midnight font-semibold text-sm sm:text-base shadow-lg shadow-champagne/20 hover:brightness-105 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
-          >
-            <span>🌕</span>
-            <span>Activar Ambiente Noche de Luna</span>
-          </button>
-
-          <a
-            href="#cartas"
-            class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-twilight/90 border border-rosepetal/40 text-ivory font-medium text-sm sm:text-base hover:bg-rosepetal/15 hover:border-rosepetal transition-all flex items-center justify-center gap-2"
-          >
-            <span>Leer Mis Cartas Para Ti</span>
-            <span>🦋❤️</span>
-          </a>
-        </div>
+        <div class="status-msg" id="statusMsg"></div>
       </div>
     </section>
-
-    <!-- 2. GALERÍA DE NUESTROS MOMENTOS -->
-    <section id="momentos" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-champagne/10">
-      <div class="max-w-6xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 reveal">
-          <span class="text-xs uppercase tracking-[0.22em] text-champagne font-semibold">
-            Instantes Guardados en el Alma
-          </span>
-          <h2 class="font-display text-3xl sm:text-4xl md:text-5xl text-ivory mt-2 mb-4">
-            Nuestros Momentos
-          </h2>
-          <p class="text-sm sm:text-base text-ivory/75">
-            Toca cualquier fotografía para verla en grande y leer lo que representa para mí cada instante a tu lado.
-          </p>
-        </div>
-
-        <!-- Cuadrícula estilo editorial / polaroid con las 5 fotos -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-
-          <!-- Foto 1 -->
-          <article
-            class="polaroid-card rounded-3xl p-4 cursor-pointer reveal flex flex-col"
-            data-photo-index="0"
-          >
-            <div class="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-midnight mb-4">
-              <img
-                src="495733.jpg"
-                alt="Noche mágica en Medellín — Comuna 13"
-                class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
-                onerror="this.src='https://placehold.co/600x750/111528/e6c78c?text=Medellin+Comuna+13'"
-              />
-              <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-[11px] bg-midnight/75 backdrop-blur-md text-champagne border border-champagne/30">
-                01 / 05
-              </span>
-            </div>
-            <h3 class="font-display text-xl text-champagne mb-1.5">
-              Noche mágica en Medellín — Comuna 13
-            </h3>
-            <p class="text-sm text-ivory/80 leading-relaxed">
-              Bajo las luces de Medellín, sonriendo juntos y construyendo recuerdos inolvidables.
-            </p>
-          </article>
-
-          <!-- Foto 2 -->
-          <article
-            class="polaroid-card rounded-3xl p-4 cursor-pointer reveal flex flex-col"
-            data-photo-index="1"
-          >
-            <div class="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-midnight mb-4">
-              <img
-                src="495732.jpg"
-                alt="Tu esencia sin filtros"
-                class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
-                onerror="this.src='https://placehold.co/600x750/111528/e899a8?text=Tu+Esencia+Sin+Filtros'"
-              />
-              <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-[11px] bg-midnight/75 backdrop-blur-md text-champagne border border-champagne/30">
-                02 / 05
-              </span>
-            </div>
-            <h3 class="font-display text-xl text-champagne mb-1.5">
-              Tu esencia sin filtros
-            </h3>
-            <p class="text-sm text-ivory/80 leading-relaxed">
-              Conmigo nunca tienes que fingir; amo ver tu sonrisa genuina y tu luz natural.
-            </p>
-          </article>
-
-          <!-- Foto 3 -->
-          <article
-            class="polaroid-card rounded-3xl p-4 cursor-pointer reveal flex flex-col"
-            data-photo-index="2"
-          >
-            <div class="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-midnight mb-4">
-              <img
-                src="495731.jpg"
-                alt="Brillando bajo la noche"
-                class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
-                onerror="this.src='https://placehold.co/600x750/111528/e6c78c?text=Brillando+Bajo+la+Noche'"
-              />
-              <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-[11px] bg-midnight/75 backdrop-blur-md text-champagne border border-champagne/30">
-                03 / 05
-              </span>
-            </div>
-            <h3 class="font-display text-xl text-champagne mb-1.5">
-              Brillando bajo la noche
-            </h3>
-            <p class="text-sm text-ivory/80 leading-relaxed">
-              Miradas que lo dicen todo y esa complicidad que solo nosotros entendemos.
-            </p>
-          </article>
-
-          <!-- Foto 4 -->
-          <article
-            class="polaroid-card rounded-3xl p-4 cursor-pointer reveal flex flex-col lg:col-start-1"
-            data-photo-index="3"
-          >
-            <div class="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-midnight mb-4">
-              <img
-                src="495730.jpg"
-                alt="El brillo de tus ojos y tu alma"
-                class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
-                onerror="this.src='https://placehold.co/600x750/111528/e899a8?text=Tus+Ojos+y+Tu+Alma'"
-              />
-              <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-[11px] bg-midnight/75 backdrop-blur-md text-champagne border border-champagne/30">
-                04 / 05
-              </span>
-            </div>
-            <h3 class="font-display text-xl text-champagne mb-1.5">
-              El brillo de tus ojos y tu alma
-            </h3>
-            <p class="text-sm text-ivory/80 leading-relaxed">
-              Me encantan tus ojos y tu personalidad, pero sobre todo el alma tan bonita que tienes.
-            </p>
-          </article>
-
-          <!-- Foto 5 -->
-          <article
-            class="polaroid-card rounded-3xl p-4 cursor-pointer reveal flex flex-col sm:col-span-2 lg:col-span-2"
-            data-photo-index="4"
-          >
-            <div class="relative aspect-[4/5] sm:aspect-[16/10] w-full rounded-2xl overflow-hidden bg-midnight mb-4">
-              <img
-                src="495729.jpg"
-                alt="Complicidad en cada camino"
-                class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
-                onerror="this.src='https://placehold.co/800x550/111528/e6c78c?text=Complicidad+en+Cada+Camino'"
-              />
-              <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-[11px] bg-midnight/75 backdrop-blur-md text-champagne border border-champagne/30">
-                05 / 05
-              </span>
-            </div>
-            <h3 class="font-display text-xl text-champagne mb-1.5">
-              Complicidad en cada camino
-            </h3>
-            <p class="text-sm text-ivory/80 leading-relaxed">
-              A tu lado cualquier trayecto se vuelve paz, alegría y ganas de seguir compartiendo la vida.
-            </p>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. MIS CARTAS PARA TI -->
-    <section id="cartas" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-champagne/10">
-      <div class="max-w-4xl mx-auto">
-        <div class="text-center mb-10 sm:mb-12 reveal">
-          <span class="text-xs uppercase tracking-[0.22em] text-rosepetal font-semibold">
-            Palabras Sin Filtros • De Juan Para Kelly
-          </span>
-          <h2 class="font-display text-3xl sm:text-4xl md:text-5xl text-ivory mt-2 mb-4">
-            Mis Cartas Para Ti
-          </h2>
-          <p class="text-sm sm:text-base text-ivory/75 max-w-2xl mx-auto">
-            Dos escritos nacidos desde la calma, la luna y el orgullo que siento por ti. Puedes alternar entre ambas cartas cuando quieras leerlas.
-          </p>
-        </div>
-
-        <!-- Selector de pestañas de las 2 cartas -->
-        <div class="flex flex-col sm:flex-row justify-center gap-3 mb-8 reveal" role="tablist">
-          <button
-            id="tabCarta1"
-            type="button"
-            role="tab"
-            aria-selected="true"
-            class="px-5 py-3.5 rounded-2xl text-sm font-medium transition-all border border-champagne bg-champagne/15 text-champagne shadow-md flex items-center justify-center gap-2"
-          >
-            <span>🌕</span>
-            <span>Carta I: Bajo la Luna</span>
-          </button>
-
-          <button
-            id="tabCarta2"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            class="px-5 py-3.5 rounded-2xl text-sm font-medium transition-all border border-champagne/25 bg-twilight/70 text-ivory/80 hover:border-rosepetal/50 hover:text-ivory flex items-center justify-center gap-2"
-          >
-            <span>🦋❤️</span>
-            <span>Carta II: A la Kelly de Verdad</span>
-          </button>
-        </div>
-
-        <!-- Contenedor Carta 1 -->
-        <article id="panelCarta1" class="letter-paper rounded-3xl p-6 sm:p-10 md:p-12 reveal">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-7 border-b border-champagne/20">
-            <div>
-              <span class="text-xs uppercase tracking-widest text-champagne block mb-1">
-                Escrito bajo la luna • Mes 28 (Día 02)
-              </span>
-              <h3 class="font-display text-2xl sm:text-3xl text-ivory">
-                Bajo la Luna: La Fusión de Nuestras Almas
-              </h3>
-            </div>
-            <span class="text-2xl">🌕✨</span>
-          </div>
-
-          <div class="font-serif text-xl sm:text-[23px] text-ivory/95 leading-relaxed space-y-6">
-            <p>
-              Ayer cumplimos un mes más de nuestro día 02, porque desde el 02 de agosto de 2024 nuestra historia tomó un rumbo único. Yo sé que casi nunca te admito cosas o sentimientos, porque a veces uno va de a poquito para que las cosas valgan y no se vuelvan rutina; no digo que sea tu caso, pero es lo que había vivido antes. Hoy te digo estas cosas por la luna que hubo ayer y hoy: yo soy muy espiritual y la luna saca muchas cosas de la mente, por eso siempre que te abro mi corazón hay luna media o llena, porque quedo expuesto y sentimental. De pronto no lo notas porque tú casi no meditas y aún no has visto todo lo que yo veo.
-            </p>
-            <p>
-              Pero cada vez que hacemos el amor me fusiono con todo tu ser. Por eso me gusta tanto la exclusividad que tenemos ahora, porque antes no podía lograr esa fusión, y yo nunca en mis 25 años de vida me había fusionado así con nadie. Es casi imposible o muy difícil lograrlo cuando alguien no está emocionalmente disponible; yo solo lo había experimentado con mi propia alma, y ese es el secreto de por qué soy tan fuerte, por qué he podido superar muchas dificultades y mantengo la calma ante todo.
-            </p>
-            <p>
-              Ese sentimiento tú me lo has dado, porque te permitiste estar de verdad conmigo. Por eso me gustaría regalarte un hogar, que es lo más puro y más honesto que te puedo dar, y que algún día puedas meditar y experimentar lo que yo experimento. Sé que puede ser difícil de creer, pero nunca te he mentido: me fascina mucho tu cuerpo, me gusta mucho tu figura, tu personalidad y me encantan tus ojos —eso lo adoro—, pero por encima de todo, amor, me quedo con tu alma. La verdad es que tú aún no la has visto, pero yo sí, y eso es lo que me tiene aquí, más allá de lo físico. Eso me mata.
-            </p>
-          </div>
-
-          <div class="mt-8 pt-6 border-t border-champagne/20 flex items-center justify-between text-sm text-champagne">
-            <span class="font-serif italic text-lg">— Con toda mi alma, Juan Antonio</span>
-            <span>02/08/2024 • ∞</span>
-          </div>
-        </article>
-
-        <!-- Contenedor Carta 2 -->
-        <article id="panelCarta2" class="letter-paper rounded-3xl p-6 sm:p-10 md:p-12 hidden">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-7 border-b border-rosepetal/25">
-            <div>
-              <span class="text-xs uppercase tracking-widest text-rosepetal block mb-1">
-                Gratitud, orgullo y compañerismo
-              </span>
-              <h3 class="font-display text-2xl sm:text-3xl text-ivory">
-                Buenos Días, Hermosa — A la Kelly de Verdad
-              </h3>
-            </div>
-            <span class="text-2xl">🦋❤️</span>
-          </div>
-
-          <div class="font-serif text-xl sm:text-[23px] text-ivory/95 leading-relaxed space-y-6">
-            <p>
-              Buenos días, hermosa. Espero que estés bien y que te vaya muy bien, amor. Quería agradecerte por dos cosas: la primera, por permitirte ser tú conmigo, porque sabes que yo siempre voy a querer a la Kelly de verdad y conmigo no tienes que fingir; y la segunda, por todo el interés que pones en nosotros.
-            </p>
-            <p>
-              Yo quizás no sea como otros que todo el tiempo te daban mensajes adornados, pero mi manera de demostrarte amor es cuando estamos juntos en la intimidad —por eso trato de que siempre sea especial para los dos—, con mis acciones, enseñándote algo que te sirva para tu vida diaria y haciéndote saber que me siento muy orgulloso de ti, de todo lo que has logrado y soportado. He visto en tus ojos tus luchas internas y también lo que no hablas conmigo ni con nadie, y está bien; pero recuerda que yo jamás te pediría que hagas algo que yo tampoco soy capaz de hacer, ni te pediría que des algo que yo tampoco esté dando. 🦋❤️
-            </p>
-            <p>
-              Sabes que eres mi compañera de vida y te estimo mucho. No te sientas obligada a responder de inmediato, solo lee lo que siento y respóndeme cuando te nazca o quieras decirme algo lindo.
-            </p>
-          </div>
-
-          <div class="mt-8 pt-6 border-t border-rosepetal/25 flex items-center justify-between text-sm text-rosepetal">
-            <span class="font-serif italic text-lg">— Siempre orgulloso de ti, Juan Antonio</span>
-            <span>🦋❤️</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 4. FRAGMENTOS DE NUESTRO INICIO (LÍNEA DE TIEMPO) -->
-    <section id="historia" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-champagne/10">
-      <div class="max-w-4xl mx-auto">
-        <div class="text-center mb-14 reveal">
-          <span class="text-xs uppercase tracking-[0.22em] text-champagne font-semibold">
-            Donde Todo Comenzó
-          </span>
-          <h2 class="font-display text-3xl sm:text-4xl md:text-5xl text-ivory mt-2 mb-4">
-            Fragmentos de Nuestro Inicio
-          </h2>
-          <p class="text-sm sm:text-base text-ivory/75 max-w-2xl mx-auto">
-            Antes de que llegara nuestro 02 de agosto de 2024, nuestras palabras ya sabían que nuestras almas se habían reconocido.
-          </p>
-        </div>
-
-        <!-- Línea de tiempo vertical -->
-        <div class="relative pl-7 sm:pl-10 border-l-2 border-gradient-to-b border-champagne/35 space-y-8">
-
-          <!-- Hito 1 -->
-          <div class="relative glass-card rounded-2xl p-5 sm:p-6 reveal">
-            <span class="absolute -left-[37px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-champagne ring-4 ring-midnight"></span>
-            <div class="text-xs uppercase tracking-wider text-champagne font-semibold mb-1">
-              27 de Enero, 2024
-            </div>
-            <h3 class="font-display text-xl text-ivory mb-3">
-              Una conexión en tiempo récord
-            </h3>
-            <div class="space-y-2.5 text-sm sm:text-base">
-              <p class="text-rosepetal/95 font-serif italic text-lg">
-                <strong class="font-sans not-italic text-xs uppercase tracking-wider text-rosepetal mr-1.5">Kelly:</strong>
-                «No es por hablar, pero yo en mi vida había conectado con alguien como me pasa contigo y menos en tan poco tiempo.»
-              </p>
-              <p class="text-ivory/90 font-serif italic text-lg">
-                <strong class="font-sans not-italic text-xs uppercase tracking-wider text-champagne mr-1.5">Juan:</strong>
-                «Solo sigue siendo tú sin fingir así como vienes siendo; a mí siempre me ha hecho estar bien alguien que no finge.»
-              </p>
-            </div>
-          </div>
-
-          <!-- Hito 2 -->
-          <div class="relative glass-card rounded-2xl p-5 sm:p-6 reveal">
-            <span class="absolute -left-[37px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-rosepetal ring-4 ring-midnight"></span>
-            <div class="text-xs uppercase tracking-wider text-rosepetal font-semibold mb-1">
-              30 de Enero, 2024
-            </div>
-            <h3 class="font-display text-xl text-ivory mb-3">
-              Paz, calma y ternura
-            </h3>
-            <div class="space-y-2.5 text-sm sm:text-base">
-              <p class="text-ivory/90 font-serif italic text-lg">
-                <strong class="font-sans not-italic text-xs uppercase tracking-wider text-champagne mr-1.5">Juan:</strong>
-                «Gracias por los besitos, por tu tiempo, por confiar en mí, por todo... eres toda una ternurita.»
-              </p>
-              <p class="text-rosepetal/95 font-serif italic text-lg">
-                <strong class="font-sans not-italic text-xs uppercase tracking-wider text-rosepetal mr-1.5">Kelly:</strong>
-                «Tú también me das felicidad, calma y paz; no sé qué me haces o cómo logras eso de que con solo mirarme y abrazarme siento paz.»
-              </p>
-            </div>
-          </div>
-
-          <!-- Hito 3 -->
-          <div class="relative glass-card rounded-2xl p-5 sm:p-6 reveal">
-            <span class="absolute -left-[37px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-champagne ring-4 ring-midnight"></span>
-            <div class="text-xs uppercase tracking-wider text-champagne font-semibold mb-1">
-              01 de Febrero, 2024
-            </div>
-            <h3 class="font-display text-xl text-ivory mb-3">
-              Lo que más me impactó
-            </h3>
-            <p class="text-ivory/95 font-serif italic text-xl">
-              <strong class="font-sans not-italic text-xs uppercase tracking-wider text-champagne mr-1.5">Juan:</strong>
-              «¿Sabes realmente qué es lo que más me ha impactado de ti? Tu alma.»
-            </p>
-          </div>
-
-          <!-- Hito 4 -->
-          <div class="relative glass-card rounded-2xl p-5 sm:p-6 reveal">
-            <span class="absolute -left-[37px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-rosepetal ring-4 ring-midnight"></span>
-            <div class="text-xs uppercase tracking-wider text-rosepetal font-semibold mb-1">
-              04 de Febrero, 2024
-            </div>
-            <h3 class="font-display text-xl text-ivory mb-3">
-              Paz y locura
-            </h3>
-            <p class="text-rosepetal/95 font-serif italic text-lg">
-              <strong class="font-sans not-italic text-xs uppercase tracking-wider text-rosepetal mr-1.5">Kelly:</strong>
-              «Me has hecho ver la vida desde otra perspectiva muy diferente, llegaste a darle paz y locura a mi vida y eso te lo agradezco; espero llegar a cosas grandes junto a ti.»
-            </p>
-          </div>
-
-          <!-- Hito 5 -->
-          <div class="relative glass-card rounded-2xl p-5 sm:p-6 reveal">
-            <span class="absolute -left-[37px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-champagne ring-4 ring-midnight"></span>
-            <div class="text-xs uppercase tracking-wider text-champagne font-semibold mb-1">
-              07 de Febrero, 2024
-            </div>
-            <h3 class="font-display text-xl text-ivory mb-3">
-              Abrazos que recargan el alma
-            </h3>
-            <div class="space-y-2.5 text-sm sm:text-base">
-              <p class="text-ivory/90 font-serif italic text-lg">
-                <strong class="font-sans not-italic text-xs uppercase tracking-wider text-champagne mr-1.5">Juan:</strong>
-                «Dame un abrazo largo, eso me hace sentir bien, me gustan tus abrazos.»
-              </p>
-              <p class="text-rosepetal/95 font-serif italic text-lg">
-                <strong class="font-sans not-italic text-xs uppercase tracking-wider text-rosepetal mr-1.5">Kelly:</strong>
-                «Yo te daré todos los abrazos que tú quieras y besitos también.»
-              </p>
-            </div>
-          </div>
-
-          <!-- Hito 6 -->
-          <div class="relative glass-card rounded-2xl p-5 sm:p-6 reveal">
-            <span class="absolute -left-[37px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-rosepetal ring-4 ring-midnight"></span>
-            <div class="text-xs uppercase tracking-wider text-rosepetal font-semibold mb-1">
-              13 &amp; 18 de Febrero, 2024
-            </div>
-            <h3 class="font-display text-xl text-ivory mb-3">
-              Elegirnos de verdad
-            </h3>
-            <div class="space-y-2.5 text-sm sm:text-base">
-              <p class="text-ivory/90 font-serif italic text-lg">
-                <strong class="font-sans not-italic text-xs uppercase tracking-wider text-champagne mr-1.5">Juan:</strong>
-                «Nunca pensé que tú, una persona que conocí en tan poco tiempo, fueras importante para tanto... Solo sepa que yo a ti te elegí.»
-              </p>
-              <p class="text-rosepetal/95 font-serif italic text-lg">
-                <strong class="font-sans not-italic text-xs uppercase tracking-wider text-rosepetal mr-1.5">Kelly:</strong>
-                «Ten por seguro que siempre me voy a preocupar por ti y voy a estar para ti.»
-              </p>
-            </div>
-          </div>
-
-          <!-- Hito 7 -->
-          <div class="relative glass-card rounded-2xl p-5 sm:p-6 reveal">
-            <span class="absolute -left-[37px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-champagne ring-4 ring-midnight"></span>
-            <div class="text-xs uppercase tracking-wider text-champagne font-semibold mb-1">
-              23 &amp; 24 de Febrero, 2024
-            </div>
-            <h3 class="font-display text-xl text-ivory mb-3">
-              Lo mejor de conocerte
-            </h3>
-            <p class="text-rosepetal/95 font-serif italic text-lg">
-              <strong class="font-sans not-italic text-xs uppercase tracking-wider text-rosepetal mr-1.5">Kelly:</strong>
-              «Puedo decir que ha sido lo mejor conocerte, me das tanta paz y felicidad... Me haces tanta falta, amorcito.»
-            </p>
-          </div>
-
-          <!-- Hito 8: Nuestro día 02 -->
-          <div class="relative rounded-2xl p-6 sm:p-7 bg-gradient-to-r from-champagne/20 via-twilight to-rosepetal/20 border border-champagne/50 shadow-lg reveal">
-            <span class="absolute -left-[39px] sm:-left-[51px] top-7 w-5 h-5 rounded-full bg-gradient-to-tr from-champagne to-rosepetal ring-4 ring-midnight"></span>
-            <div class="text-xs uppercase tracking-widest text-champagne font-bold mb-1">
-              02 de Agosto, 2024 • Hoy 28 Meses
-            </div>
-            <h3 class="font-display text-2xl text-ivory mb-2">
-              Nuestro día 02 🦋❤️
-            </h3>
-            <p class="font-serif italic text-xl text-ivory/95">
-              «El día en que decidimos caminar juntos y construir nuestra propia historia.»
-            </p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. SECCIÓN INTERACTIVA FINAL: NUESTRO HOGAR & PROMESA -->
-    <section id="promesa" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-champagne/10">
-      <div class="max-w-5xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
-          <span class="text-xs uppercase tracking-[0.22em] text-rosepetal font-semibold">
-            Lo Más Puro y Honesto Que Te Puedo Dar
-          </span>
-          <h2 class="font-display text-3xl sm:text-4xl md:text-5xl text-ivory mt-2 mb-4">
-            Nuestro Hogar &amp; Promesa 🦋❤️
-          </h2>
-          <p class="text-sm sm:text-base text-ivory/75">
-            Los cuatro pilares sobre los que construimos nuestra exclusividad, nuestra calma y nuestro futuro.
-          </p>
-        </div>
-
-        <!-- 4 Pilares de la relación -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 mb-12">
-          <div class="glass-card rounded-3xl p-6 reveal">
-            <div class="w-11 h-11 rounded-2xl bg-champagne/15 border border-champagne/35 flex items-center justify-center text-xl mb-4">
-              🌕
-            </div>
-            <h3 class="font-display text-xl text-champagne mb-2">
-              Exclusividad &amp; Fusión
-            </h3>
-            <p class="text-sm text-ivory/80 leading-relaxed">
-              Una conexión única donde nuestras almas se encuentran sin barreras, en total entrega y disponibilidad emocional.
-            </p>
-          </div>
-
-          <div class="glass-card rounded-3xl p-6 reveal">
-            <div class="w-11 h-11 rounded-2xl bg-rosepetal/15 border border-rosepetal/35 flex items-center justify-center text-xl mb-4">
-              🦋
-            </div>
-            <h3 class="font-display text-xl text-rosepetal mb-2">
-              La Kelly de Verdad
-            </h3>
-            <p class="text-sm text-ivory/80 leading-relaxed">
-              Un espacio seguro donde nunca tienes que fingir ni cargar sola con tus silencios; aquí siempre amaré tu esencia real.
-            </p>
-          </div>
-
-          <div class="glass-card rounded-3xl p-6 reveal">
-            <div class="w-11 h-11 rounded-2xl bg-champagne/15 border border-champagne/35 flex items-center justify-center text-xl mb-4">
-              ✨
-            </div>
-            <h3 class="font-display text-xl text-champagne mb-2">
-              Acciones &amp; Orgullo
-            </h3>
-            <p class="text-sm text-ivory/80 leading-relaxed">
-              Demostrarte amor con hechos, compartiendo aprendizajes para la vida diaria y celebrando con orgullo todo lo que has logrado.
-            </p>
-          </div>
-
-          <div class="glass-card rounded-3xl p-6 reveal">
-            <div class="w-11 h-11 rounded-2xl bg-rosepetal/15 border border-rosepetal/35 flex items-center justify-center text-xl mb-4">
-              🏡
-            </div>
-            <h3 class="font-display text-xl text-rosepetal mb-2">
-              Un Hogar Juntos
-            </h3>
-            <p class="text-sm text-ivory/80 leading-relaxed">
-              El regalo más honesto que deseo construir contigo: un refugio de paz, respeto mutuo y complicidad para toda la vida.
-            </p>
-          </div>
-        </div>
-
-        <!-- Caja interactiva para Kelly -->
-        <div class="letter-paper rounded-3xl p-6 sm:p-10 text-center max-w-3xl mx-auto reveal">
-          <div class="text-3xl mb-3">🦋❤️</div>
-          <h3 class="font-display text-2xl sm:text-3xl text-ivory mb-3">
-            Cuando te nazca, este espacio es tuyo
-          </h3>
-          <p class="font-serif italic text-lg sm:text-xl text-ivory/85 max-w-xl mx-auto mb-7">
-            «No te sientas obligada a responder de inmediato; solo lee lo que siento y, cuando te nazca, envíame un abrazo o escribe lo que guarda tu corazón.»
-          </p>
-
-          <button
-            id="toggleReplyBtn"
-            type="button"
-            class="px-7 py-4 rounded-full bg-gradient-to-r from-champagne via-[#e9be7c] to-rosepetal text-midnight font-semibold text-sm sm:text-base shadow-lg shadow-rosepetal/20 hover:brightness-105 active:scale-[0.99] transition-all inline-flex items-center gap-2"
-          >
-            <span>Enviar un abrazo o escribir lo que sientes cuando te nazca</span>
-            <span>🦋❤️</span>
-          </button>
-
-          <!-- Panel desplegable para escribir y guardar respuesta -->
-          <div id="replyDrawer" class="hidden mt-8 pt-7 border-t border-champagne/20 text-left">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <span class="text-xs uppercase tracking-widest text-champagne font-semibold">
-                Nota de Kelly para Juan Antonio
-              </span>
-              <button
-                id="sendHugOnlyBtn"
-                type="button"
-                class="text-xs px-3.5 py-1.5 rounded-full bg-rosepetal/20 border border-rosepetal/40 text-rosepetal hover:bg-rosepetal/30 transition-colors"
-              >
-                + Enviar otro abrazo largo 🦋❤️
-              </button>
-            </div>
-
-            <textarea
-              id="kellyNoteInput"
-              rows="4"
-              placeholder="Escribe aquí lo que te nazca decirle a Juan hoy..."
-              class="w-full rounded-2xl bg-midnight/85 border border-champagne/30 focus:border-champagne focus:outline-none p-4 text-sm sm:text-base text-ivory placeholder-ivory/40 resize-none"
-            ></textarea>
-
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mt-4">
-              <span id="hugCounterText" class="text-xs text-ivory/65">
-                Abrazos enviados hoy: <strong class="text-rosepetal">0</strong>
-              </span>
-
-              <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
-                <button
-                  id="copyNoteBtn"
-                  type="button"
-                  class="px-4 py-2.5 rounded-full bg-twilight border border-champagne/30 text-champagne text-xs sm:text-sm hover:bg-champagne/15 transition-colors"
-                >
-                  Copiar para WhatsApp
-                </button>
-                <button
-                  id="saveNoteBtn"
-                  type="button"
-                  class="px-5 py-2.5 rounded-full bg-champagne text-midnight font-semibold text-xs sm:text-sm hover:brightness-105 transition-all"
-                >
-                  Guardar en nuestra página
-                </button>
-              </div>
-            </div>
-
-            <!-- Feedback visual (sin alert) -->
-            <div id="noteFeedback" class="hidden mt-4 px-4 py-2.5 rounded-xl bg-champagne/15 border border-champagne/35 text-champagne text-xs sm:text-sm text-center"></div>
-
-            <!-- Tarjeta donde queda guardada la respuesta de Kelly en pantalla -->
-            <div id="savedNoteDisplay" class="hidden mt-6 rounded-2xl bg-midnight/90 border border-rosepetal/35 p-5">
-              <div class="flex items-center justify-between text-xs text-rosepetal mb-2">
-                <span class="uppercase tracking-wider font-semibold">Escrito por Kelly Bermúdez 🦋❤️</span>
-                <span id="savedNoteDate"></span>
-              </div>
-              <p id="savedNoteContent" class="font-serif italic text-xl text-ivory leading-relaxed"></p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
   </main>
 
-  <!-- Pie de página -->
-  <footer class="relative z-10 py-10 px-4 border-t border-champagne/15 text-center">
-    <p class="font-display text-lg text-champagne mb-1">
-      Juan Antonio &amp; Kelly Bermúdez
-    </p>
-    <p class="text-xs sm:text-sm text-ivory/65">
-      Desde el 02 de agosto de 2024 • Celebrando cada día 02 bajo la luna 🌕🦋❤️
-    </p>
+  <footer>
+    Hecho para Kelly Bermúdez &bull; Nuestro comienzo: 03 de agosto de 2024
   </footer>
 
-  <!-- Lightbox Modal para ampliar las 5 fotografías -->
-  <div
-    id="photoModal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-midnight/90 backdrop-blur-md p-4 sm:p-6"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modalTitle"
-  >
-    <div class="relative max-w-3xl w-full glass-card rounded-3xl overflow-hidden border border-champagne/40 shadow-2xl">
-      <button
-        id="closeModalBtn"
-        type="button"
-        aria-label="Cerrar imagen"
-        class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-midnight/85 border border-champagne/40 text-ivory hover:text-champagne flex items-center justify-center text-lg transition-colors"
-      >
-        ✕
-      </button>
-
-      <div class="grid grid-cols-1 md:grid-cols-12">
-        <div class="md:col-span-7 bg-midnight flex items-center justify-center max-h-[65vh] md:max-h-[75vh] overflow-hidden">
-          <img
-            id="modalImg"
-            src=""
-            alt=""
-            class="w-full h-full object-contain"
-          />
-        </div>
-        <div class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
-          <div>
-            <span id="modalCounter" class="text-xs uppercase tracking-widest text-rosepetal font-semibold">
-              01 / 05
-            </span>
-            <h3 id="modalTitle" class="font-display text-2xl text-champagne mt-2 mb-3"></h3>
-            <p id="modalDesc" class="font-serif italic text-xl text-ivory/90 leading-relaxed"></p>
-          </div>
-
-          <div class="flex items-center justify-between gap-3 pt-6 mt-6 border-t border-champagne/15">
-            <button
-              id="prevPhotoBtn"
-              type="button"
-              class="px-4 py-2 rounded-full bg-twilight border border-champagne/30 text-xs sm:text-sm text-ivory hover:border-champagne transition-colors"
-            >
-              ← Anterior
-            </button>
-            <button
-              id="nextPhotoBtn"
-              type="button"
-              class="px-4 py-2 rounded-full bg-twilight border border-champagne/30 text-xs sm:text-sm text-ivory hover:border-champagne transition-colors"
-            >
-              Siguiente →
-            </button>
-          </div>
-        </div>
+  <!-- Lightbox para ampliar fotos -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="Recuerdo juntos" />
+      <div class="lightbox-text">
+        <h3 id="lightboxTitle" style="color: var(--gold-soft); font-size: 1.5rem; margin-bottom: 6px;"></h3>
+        <p id="lightboxDesc" style="color: var(--text-muted); font-size: 0.94rem; margin-bottom: 14px;"></p>
+        <button class="btn" id="closeLightbox">Cerrar</button>
       </div>
     </div>
   </div>
 
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // 1. GENERACIÓN DEL CAMPO DE ESTRELLAS TITILANDO
-      const starfield = document.getElementById('starfield');
-      const starCount = window.innerWidth < 640 ? 48 : 85;
-      for (let i = 0; i < starCount; i++) {
-        const star = document.createElement('span');
-        star.className = 'star';
-        const size = (Math.random() * 2.2 + 1).toFixed(1);
-        star.style.width = `${size}px`;
-        star.style.height = `${size}px`;
-        star.style.top = `${Math.random() * 100}%`;
-        star.style.left = `${Math.random() * 100}%`;
-        star.style.setProperty('--duration', `${(Math.random() * 4 + 2.5).toFixed(1)}s`);
-        star.style.setProperty('--delay', `${(Math.random() * 4).toFixed(1)}s`);
-        starfield.appendChild(star);
+    // 1. LISTA DE FOTOS (asegúrate de que estos 5 nombres coincidan con tus archivos en GitHub)
+    const FOTOS = [
+      {
+        archivo: "495733.jpg",
+        titulo: "Medellín &bull; Comuna 13",
+        descripcion: "Nuestras sonrisas iluminando la noche, caminando juntos y sumando destinos."
+      },
+      {
+        archivo: "495732.jpg",
+        titulo: "Complicidad Real",
+        descripcion: "Sin fingir, siendo nosotros mismos desde el primer día."
+      },
+      {
+        archivo: "495731.jpg",
+        titulo: "Bajo las Estrellas",
+        descripcion: "Esas noches donde el tiempo se detiene y solo importamos tú y yo."
+      },
+      {
+        archivo: "495730.jpg",
+        titulo: "Tu Luz y Tus Ojos",
+        descripcion: "Lo que más me atrapa de ti: esa mirada y esa alma que me da calma."
+      },
+      {
+        archivo: "495729.jpg",
+        titulo: "En el Camino Juntos",
+        descripcion: "Cada salida, cada risa y cada paso construyendo nuestro hogar."
       }
+    ];
 
-      // 2. PARTÍCULAS SUAVES DE MARIPOSAS Y CORAZONES (🦋❤️)
-      function spawnParticles(count = 14, originX = null, originY = null) {
-        const symbols = ['🦋', '❤️', '✨', '🦋', '❤️'];
-        for (let i = 0; i < count; i++) {
-          const el = document.createElement('span');
-          el.className = 'floating-particle';
-          el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-          el.style.fontSize = `${Math.floor(Math.random() * 14 + 16)}px`;
-
-          const startX = originX !== null
-            ? originX + (Math.random() * 140 - 70)
-            : Math.random() * window.innerWidth;
-          const startY = originY !== null
-            ? originY + (Math.random() * 40 - 20)
-            : window.innerHeight - 30;
-
-          el.style.left = `${Math.max(12, Math.min(window.innerWidth - 36, startX))}px`;
-          el.style.top = `${startY}px`;
-          el.style.setProperty('--dx', `${Math.floor(Math.random() * 160 - 80)}px`);
-          el.style.setProperty('--rot', `${Math.floor(Math.random() * 60 - 30)}deg`);
-          el.style.setProperty('--p-dur', `${(Math.random() * 2 + 3.2).toFixed(1)}s`);
-
-          document.body.appendChild(el);
-          setTimeout(() => el.remove(), 5400);
-        }
-      }
-
-      // 3. MODO AMBIENTE "NOCHE DE LUNA"
-      let moonlightOn = false;
-      const navMoonToggle = document.getElementById('navMoonToggle');
-      const heroMoonBtn = document.getElementById('heroMoonBtn');
-      const moonBtnLabel = document.getElementById('moonBtnLabel');
-
-      function toggleMoonlight(event) {
-        moonlightOn = !moonlightOn;
-        document.body.classList.toggle('moonlight-active', moonlightOn);
-
-        if (moonlightOn) {
-          moonBtnLabel.textContent = 'Luna Activa';
-          heroMoonBtn.innerHTML = '<span>🌕✨</span><span>Noche de Luna Activada</span>';
-          const rect = event?.currentTarget?.getBoundingClientRect();
-          spawnParticles(18, rect ? rect.left + rect.width / 2 : null, rect ? rect.top : null);
-        } else {
-          moonBtnLabel.textContent = 'Noche de Luna';
-          heroMoonBtn.innerHTML = '<span>🌕</span><span>Activar Ambiente Noche de Luna</span>';
-        }
-      }
-
-      navMoonToggle.addEventListener('click', toggleMoonlight);
-      heroMoonBtn.addEventListener('click', toggleMoonlight);
-
-      // 4. CONTADOR EN TIEMPO REAL DESDE EL 02 DE AGOSTO DE 2024
-      const startDate = new Date(2024, 7, 2, 0, 0, 0); // Mes 7 = Agosto (0-indexado)
-
-      function updateLoveCounter() {
-        const now = new Date();
-        let years = now.getFullYear() - startDate.getFullYear();
-        let months = now.getMonth() - startDate.getMonth();
-        let days = now.getDate() - startDate.getDate();
-        let hours = now.getHours() - startDate.getHours();
-        let minutes = now.getMinutes() - startDate.getMinutes();
-        let seconds = now.getSeconds() - startDate.getSeconds();
-
-        if (seconds < 0) {
-          seconds += 60;
-          minutes--;
-        }
-        if (minutes < 0) {
-          minutes += 60;
-          hours--;
-        }
-        if (hours < 0) {
-          hours += 24;
-          days--;
-        }
-        if (days < 0) {
-          const prevMonthLastDay = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
-          days += prevMonthLastDay;
-          months--;
-        }
-        if (months < 0) {
-          months += 12;
-          years--;
-        }
-
-        const totalMonths = years * 12 + months;
-
-        document.getElementById('cntYears').textContent = Math.max(0, years);
-        document.getElementById('cntMonths').textContent = Math.max(0, months);
-        document.getElementById('cntDays').textContent = Math.max(0, days);
-        document.getElementById('cntHours').textContent = String(Math.max(0, hours)).padStart(2, '0');
-        document.getElementById('cntMinutes').textContent = String(Math.max(0, minutes)).padStart(2, '0');
-        document.getElementById('cntSeconds').textContent = String(Math.max(0, seconds)).padStart(2, '0');
-
-        const noteEl = document.getElementById('totalMonthsNote');
-        if (noteEl) {
-          noteEl.innerHTML = `Equivalente a <strong class="text-champagne">${totalMonths} meses</strong> de exclusividad, calma y conexión real.`;
-        }
-      }
-
-      updateLoveCounter();
-      setInterval(updateLoveCounter, 1000);
-
-      // 5. GALERÍA DE MOMENTOS Y LIGHTBOX MODAL
-      const galleryItems = [
-        {
-          src: '495733.jpg',
-          title: 'Noche mágica en Medellín — Comuna 13',
-          desc: 'Bajo las luces de Medellín, sonriendo juntos y construyendo recuerdos inolvidables.',
-        },
-        {
-          src: '495732.jpg',
-          title: 'Tu esencia sin filtros',
-          desc: 'Conmigo nunca tienes que fingir; amo ver tu sonrisa genuina y tu luz natural.',
-        },
-        {
-          src: '495731.jpg',
-          title: 'Brillando bajo la noche',
-          desc: 'Miradas que lo dicen todo y esa complicidad que solo nosotros entendemos.',
-        },
-        {
-          src: '495730.jpg',
-          title: 'El brillo de tus ojos y tu alma',
-          desc: 'Me encantan tus ojos y tu personalidad, pero sobre todo el alma tan bonita que tienes.',
-        },
-        {
-          src: '495729.jpg',
-          title: 'Complicidad en cada camino',
-          desc: 'A tu lado cualquier trayecto se vuelve paz, alegría y ganas de seguir compartiendo la vida.',
-        },
+    // Carga inteligente de imágenes (prueba .jpg, .JPG, .jpeg, .JPEG, .png si hay diferencia de extensión)
+    function cargarConRespaldo(imgEl, nombreArchivo) {
+      const base = nombreArchivo.replace(/\.[^/.]+$/, "");
+      const variantes = [
+        nombreArchivo,
+        base + ".jpg",
+        base + ".JPG",
+        base + ".jpeg",
+        base + ".JPEG",
+        base + ".png",
+        base + ".PNG"
       ];
-
-      let currentPhotoIdx = 0;
-      const photoModal = document.getElementById('photoModal');
-      const modalImg = document.getElementById('modalImg');
-      const modalTitle = document.getElementById('modalTitle');
-      const modalDesc = document.getElementById('modalDesc');
-      const modalCounter = document.getElementById('modalCounter');
-
-      function openPhotoModal(index) {
-        currentPhotoIdx = index;
-        const item = galleryItems[currentPhotoIdx];
-        modalImg.src = item.src;
-        modalImg.alt = item.title;
-        modalTitle.textContent = item.title;
-        modalDesc.textContent = item.desc;
-        modalCounter.textContent = `0${currentPhotoIdx + 1} / 0${galleryItems.length}`;
-        photoModal.classList.remove('hidden');
-        photoModal.classList.add('flex');
-        document.body.style.overflow = 'hidden';
-      }
-
-      function closePhotoModal() {
-        photoModal.classList.add('hidden');
-        photoModal.classList.remove('flex');
-        document.body.style.overflow = '';
-      }
-
-      document.querySelectorAll('[data-photo-index]').forEach((card) => {
-        card.addEventListener('click', () => {
-          const idx = Number(card.getAttribute('data-photo-index'));
-          openPhotoModal(idx);
-        });
-      });
-
-      document.getElementById('closeModalBtn').addEventListener('click', closePhotoModal);
-      photoModal.addEventListener('click', (e) => {
-        if (e.target === photoModal) closePhotoModal();
-      });
-
-      document.getElementById('prevPhotoBtn').addEventListener('click', () => {
-        const nextIdx = (currentPhotoIdx - 1 + galleryItems.length) % galleryItems.length;
-        openPhotoModal(nextIdx);
-      });
-
-      document.getElementById('nextPhotoBtn').addEventListener('click', () => {
-        const nextIdx = (currentPhotoIdx + 1) % galleryItems.length;
-        openPhotoModal(nextIdx);
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (photoModal.classList.contains('hidden')) return;
-        if (e.key === 'Escape') closePhotoModal();
-        if (e.key === 'ArrowLeft') {
-          openPhotoModal((currentPhotoIdx - 1 + galleryItems.length) % galleryItems.length);
-        }
-        if (e.key === 'ArrowRight') {
-          openPhotoModal((currentPhotoIdx + 1) % galleryItems.length);
-        }
-      });
-
-      // 6. PESTAÑAS INTERACTIVAS DE LAS DOS CARTAS
-      const tabCarta1 = document.getElementById('tabCarta1');
-      const tabCarta2 = document.getElementById('tabCarta2');
-      const panelCarta1 = document.getElementById('panelCarta1');
-      const panelCarta2 = document.getElementById('panelCarta2');
-
-      function selectLetter(letterNumber) {
-        if (letterNumber === 1) {
-          panelCarta1.classList.remove('hidden');
-          panelCarta2.classList.add('hidden');
-
-          tabCarta1.setAttribute('aria-selected', 'true');
-          tabCarta1.className = 'px-5 py-3.5 rounded-2xl text-sm font-medium transition-all border border-champagne bg-champagne/15 text-champagne shadow-md flex items-center justify-center gap-2';
-
-          tabCarta2.setAttribute('aria-selected', 'false');
-          tabCarta2.className = 'px-5 py-3.5 rounded-2xl text-sm font-medium transition-all border border-champagne/25 bg-twilight/70 text-ivory/80 hover:border-rosepetal/50 hover:text-ivory flex items-center justify-center gap-2';
+      let indice = 0;
+      imgEl.src = variantes[indice];
+      imgEl.onerror = function () {
+        indice++;
+        if (indice < variantes.length) {
+          imgEl.src = variantes[indice];
         } else {
-          panelCarta2.classList.remove('hidden');
-          panelCarta1.classList.add('hidden');
-
-          tabCarta2.setAttribute('aria-selected', 'true');
-          tabCarta2.className = 'px-5 py-3.5 rounded-2xl text-sm font-medium transition-all border border-rosepetal bg-rosepetal/15 text-rosepetal shadow-md flex items-center justify-center gap-2';
-
-          tabCarta1.setAttribute('aria-selected', 'false');
-          tabCarta1.className = 'px-5 py-3.5 rounded-2xl text-sm font-medium transition-all border border-champagne/25 bg-twilight/70 text-ivory/80 hover:border-champagne/50 hover:text-ivory flex items-center justify-center gap-2';
+          imgEl.onerror = null;
+          imgEl.src = "data:image/svg+xml;utf8," + encodeURIComponent(
+            `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+              <rect width="400" height="500" fill="#12172e"/>
+              <text x="50%" y="48%" fill="#e8c58e" font-family="sans-serif" font-size="16" text-anchor="middle">Foto: ${nombreArchivo}</text>
+              <text x="50%" y="54%" fill="#b8bfd6" font-family="sans-serif" font-size="12" text-anchor="middle">Verifica el nombre en GitHub</text>
+            </svg>`
+          );
         }
+      };
+    }
+
+    // Renderizar galería
+    const galleryGrid = document.getElementById("galleryGrid");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxTitle = document.getElementById("lightboxTitle");
+    const lightboxDesc = document.getElementById("lightboxDesc");
+
+    FOTOS.forEach((foto) => {
+      const card = document.createElement("article");
+      card.className = "photo-card";
+      card.innerHTML = `
+        <div class="photo-frame">
+          <img alt="${foto.titulo.replace(/&bull;/g, '-')}" loading="lazy" />
+        </div>
+        <div class="photo-caption">
+          <h3>${foto.titulo}</h3>
+          <p>${foto.descripcion}</p>
+        </div>
+      `;
+      const img = card.querySelector("img");
+      cargarConRespaldo(img, foto.archivo);
+
+      card.addEventListener("click", () => {
+        lightboxImg.src = img.src;
+        lightboxTitle.innerHTML = foto.titulo;
+        lightboxDesc.textContent = foto.descripcion;
+        lightbox.classList.add("open");
+      });
+
+      galleryGrid.appendChild(card);
+    });
+
+    document.getElementById("closeLightbox").addEventListener("click", () => {
+      lightbox.classList.remove("open");
+    });
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.classList.remove("open");
+    });
+
+    // 2. CONTADOR EN VIVO DESDE EL 03 DE AGOSTO DE 2024 (03/08/2024)
+    const inicioNoviazgo = new Date(2024, 7, 3, 0, 0, 0); // Mes 7 = Agosto (0-indexado)
+
+    function actualizarContador() {
+      const ahora = new Date();
+      const diffMs = Math.max(0, ahora - inicioNoviazgo);
+
+      let meses = (ahora.getFullYear() - inicioNoviazgo.getFullYear()) * 12 +
+                  (ahora.getMonth() - inicioNoviazgo.getMonth());
+      if (ahora.getDate() < 3) meses--;
+
+      const totalDias = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+      const minutos = Math.floor((diffMs / (1000 * 60)) % 60);
+
+      document.getElementById("monthsCount").textContent = Math.max(0, meses);
+      document.getElementById("daysCount").textContent = totalDias;
+      document.getElementById("hoursCount").textContent = horas;
+      document.getElementById("minutesCount").textContent = minutos;
+
+      if (ahora.getDate() === 3) {
+        document.getElementById("anniversaryBanner").textContent =
+          `¡Feliz día 3, mi amor! Hoy celebramos ${meses} meses juntos 🦋❤️`;
       }
+    }
+    actualizarContador();
+    setInterval(actualizarContador, 30000);
 
-      tabCarta1.addEventListener('click', () => selectLetter(1));
-      tabCarta2.addEventListener('click', () => selectLetter(2));
+    // 3. PESTAÑAS DE CARTAS
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".letter-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
 
-      // 7. SECCIÓN INTERACTIVA FINAL: ABRAZOS Y NOTA DE KELLY
-      const toggleReplyBtn = document.getElementById('toggleReplyBtn');
-      const replyDrawer = document.getElementById('replyDrawer');
-      const sendHugOnlyBtn = document.getElementById('sendHugOnlyBtn');
-      const hugCounterText = document.getElementById('hugCounterText');
-      const kellyNoteInput = document.getElementById('kellyNoteInput');
-      const saveNoteBtn = document.getElementById('saveNoteBtn');
-      const copyNoteBtn = document.getElementById('copyNoteBtn');
-      const noteFeedback = document.getElementById('noteFeedback');
-      const savedNoteDisplay = document.getElementById('savedNoteDisplay');
-      const savedNoteContent = document.getElementById('savedNoteContent');
-      const savedNoteDate = document.getElementById('savedNoteDate');
+    // 4. ESTRELLAS Y PARTÍCULAS
+    const starfield = document.getElementById("starfield");
+    for (let i = 0; i < 65; i++) {
+      const star = document.createElement("span");
+      star.className = "star";
+      const size = Math.random() * 2.5 + 1;
+      star.style.width = `${size}px`;
+      star.style.height = `${size}px`;
+      star.style.left = `${Math.random() * 100}%`;
+      star.style.top = `${Math.random() * 100}%`;
+      star.style.setProperty("--dur", `${Math.random() * 4 + 2.5}s`);
+      starfield.appendChild(star);
+    }
 
-      let hugCount = 0;
-
-      function showFeedback(message) {
-        noteFeedback.textContent = message;
-        noteFeedback.classList.remove('hidden');
+    function lanzarParticulas(cantidad = 16) {
+      const simbolos = ["🦋", "❤️", "✨", "🌙"];
+      for (let i = 0; i < cantidad; i++) {
         setTimeout(() => {
-          noteFeedback.classList.add('hidden');
-        }, 4000);
+          const el = document.createElement("span");
+          el.className = "floating-particle";
+          el.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
+          el.style.left = `${Math.random() * 92 + 4}%`;
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 5600);
+        }, i * 110);
       }
+    }
 
-      function renderSavedNote(text, dateStr) {
-        if (!text) return;
-        savedNoteContent.textContent = `«${text}»`;
-        savedNoteDate.textContent = dateStr || '';
-        savedNoteDisplay.classList.remove('hidden');
-      }
+    document.getElementById("moonToggle").addEventListener("click", () => {
+      document.body.classList.toggle("moon-boost");
+      lanzarParticulas(12);
+    });
 
-      // Cargar nota previa si existe en localStorage
+    // 5. BUZÓN INTERACTIVO
+    const kellyMessage = document.getElementById("kellyMessage");
+    const statusMsg = document.getElementById("statusMsg");
+    const guardado = localStorage.getItem("kelly_reply_03082024");
+    if (guardado) kellyMessage.value = guardado;
+
+    document.getElementById("sendHugBtn").addEventListener("click", () => {
+      localStorage.setItem("kelly_reply_03082024", kellyMessage.value);
+      lanzarParticulas(22);
+      statusMsg.textContent = "Abrazos y mariposas enviados bajo nuestra luna 🦋❤️";
+    });
+
+    document.getElementById("copyReplyBtn").addEventListener("click", async () => {
+      const texto = kellyMessage.value.trim() || "Feliz día 3, mi amor 🦋❤️";
+      localStorage.setItem("kelly_reply_03082024", texto);
       try {
-        const storedNote = localStorage.getItem('kelly_juan_note');
-        const storedDate = localStorage.getItem('kelly_juan_note_date');
-        const storedHugs = Number(localStorage.getItem('kelly_juan_hugs') || 0);
-        hugCount = storedHugs;
-        hugCounterText.innerHTML = `Abrazos enviados: <strong class="text-rosepetal">${hugCount}</strong>`;
-        if (storedNote) {
-          kellyNoteInput.value = storedNote;
-          renderSavedNote(storedNote, storedDate);
-        }
-      } catch (e) {
-        // Continuar sin bloqueo si almacenamiento local no está disponible
-      }
-
-      toggleReplyBtn.addEventListener('click', (e) => {
-        replyDrawer.classList.toggle('hidden');
-        hugCount++;
-        hugCounterText.innerHTML = `Abrazos enviados: <strong class="text-rosepetal">${hugCount}</strong>`;
-        try {
-          localStorage.setItem('kelly_juan_hugs', String(hugCount));
-        } catch (err) {}
-
-        const rect = e.currentTarget.getBoundingClientRect();
-        spawnParticles(22, rect.left + rect.width / 2, rect.top);
-      });
-
-      sendHugOnlyBtn.addEventListener('click', (e) => {
-        hugCount++;
-        hugCounterText.innerHTML = `Abrazos enviados: <strong class="text-rosepetal">${hugCount}</strong>`;
-        try {
-          localStorage.setItem('kelly_juan_hugs', String(hugCount));
-        } catch (err) {}
-
-        const rect = e.currentTarget.getBoundingClientRect();
-        spawnParticles(16, rect.left + rect.width / 2, rect.top);
-        showFeedback('¡Abrazo largo enviado con mariposas y corazones! 🦋❤️');
-      });
-
-      saveNoteBtn.addEventListener('click', (e) => {
-        const text = kellyNoteInput.value.trim();
-        if (!text) {
-          showFeedback('Escribe primero unas palabritas cuando te nazca hacerlo 🦋');
-          return;
-        }
-        const nowStr = new Date().toLocaleDateString('es-CO', {
-          day: '2-digit',
-          month: 'short',
-          year: 'numeric',
-        });
-
-        renderSavedNote(text, nowStr);
-        try {
-          localStorage.setItem('kelly_juan_note', text);
-          localStorage.setItem('kelly_juan_note_date', nowStr);
-        } catch (err) {}
-
-        const rect = e.currentTarget.getBoundingClientRect();
-        spawnParticles(20, rect.left + rect.width / 2, rect.top);
-        showFeedback('Tus palabras quedaron guardadas aquí con mucho amor 🦋❤️');
-      });
-
-      copyNoteBtn.addEventListener('click', () => {
-        const text = kellyNoteInput.value.trim() || 'Te mando un abrazo largo, amorcito 🦋❤️';
-        const tempInput = document.createElement('textarea');
-        tempInput.value = text;
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        try {
-          document.execCommand('copy');
-          showFeedback('Mensaje copiado; ya puedes pegarlo en el chat con Juan 🦋❤️');
-        } catch (err) {
-          showFeedback('Selecciona el texto para copiarlo y enviárselo a Juan.');
-        }
-        document.body.removeChild(tempInput);
-      });
-
-      // 8. ANIMACIONES SUAVES AL HACER SCROLL (FADE-IN)
-      const revealElements = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.12 }
-        );
-        revealElements.forEach((el) => observer.observe(el));
-      } else {
-        revealElements.forEach((el) => el.classList.add('visible'));
+        await navigator.clipboard.writeText(texto);
+        statusMsg.textContent = "Mensaje copiado. Ya puedes pegarlo en WhatsApp.";
+        lanzarParticulas(10);
+      } catch {
+        statusMsg.textContent = "Selecciona el texto de arriba y cópialo para enviarlo por WhatsApp.";
       }
     });
   </script>
